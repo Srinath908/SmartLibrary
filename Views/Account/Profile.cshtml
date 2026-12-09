@@ -4,80 +4,46 @@
     ViewData["Title"] = "My Profile";
 }
 
-<div class="container mt-5">
-    <div class="row">
-        <div class="col-md-8">
-            <div class="card shadow">
-                <div class="card-header bg-info text-white">
-                    <h3 class="mb-0">My Profile</h3>
-                </div>
-                <div class="card-body">
-                    <div class="row mb-3">
-                        <div class="col-md-4">
-                            <strong>Username:</strong>
-                        </div>
-                        <div class="col-md-8">
-                            @Model.Username
-                        </div>
-                    </div>
+<div class="row justify-content-center">
+    <div class="col-lg-8">
 
-                    <div class="row mb-3">
-                        <div class="col-md-4">
-                            <strong>Full Name:</strong>
-                        </div>
-                        <div class="col-md-8">
-                            @(string.IsNullOrEmpty(Model.FullName) ? "Not provided" : Model.FullName)
-                        </div>
-                    </div>
-
-                    <div class="row mb-3">
-                        <div class="col-md-4">
-                            <strong>Email:</strong>
-                        </div>
-                        <div class="col-md-8">
-                            @Model.Email
-                        </div>
-                    </div>
-
-                    <div class="row mb-3">
-                        <div class="col-md-4">
-                            <strong>Member Since:</strong>
-                        </div>
-                        <div class="col-md-8">
-                            @Model.CreatedAt.ToString("MMMM dd, yyyy")
-                        </div>
-                    </div>
-
-                    <div class="row mb-3">
-                        <div class="col-md-4">
-                            <strong>Last Login:</strong>
-                        </div>
-                        <div class="col-md-8">
-                            @(Model.LastLoginAt.HasValue ? Model.LastLoginAt.Value.ToString("MMMM dd, yyyy HH:mm") : "Never")
-                        </div>
-                    </div>
-
-                    <div class="row mb-3">
-                        <div class="col-md-4">
-                            <strong>Status:</strong>
-                        </div>
-                        <div class="col-md-8">
-                            <span class="badge bg-success">@(Model.IsActive ? "Active" : "Inactive")</span>
-                        </div>
-                    </div>
-
-                    <hr />
-
-                    <div class="d-flex gap-2">
-                        <form id="logoutForm" asp-controller="Account" asp-action="Logout" method="post" style="display:inline;">
-                            <button type="button" class="btn btn-danger logout-button" onclick="showLogoutAnimation()">
-                                Logout
-                            </button>
-                        </form>
-                        <a asp-action="Index" asp-controller="Home" class="btn btn-secondary">Back to Home</a>
-                    </div>
-                </div>
-            </div>
+        <div class="text-center mb-4">
+            <div class="profile-avatar">@(Model.Username.Substring(0, 1).ToUpper())</div>
+            <h1 class="h3 mt-3 mb-2">@Model.Username</h1>
+            <span class="status-pill @(Model.IsActive ? "status-active" : "status-inactive")">
+                @(Model.IsActive ? "Active Member" : "Inactive")
+            </span>
         </div>
+
+        <dl class="info-list">
+            <div>
+                <dt>👤 Username</dt>
+                <dd>@Model.Username</dd>
+            </div>
+            <div>
+                <dt>📝 Full Name</dt>
+                <dd>@(string.IsNullOrEmpty(Model.FullName) ? "Not Provided" : Model.FullName)</dd>
+            </div>
+            <div>
+                <dt>📧 Email</dt>
+                <dd>@Model.Email</dd>
+            </div>
+            <div>
+                <dt>📅 Member Since</dt>
+                <dd>@Model.CreatedAt.ToString("dd MMMM yyyy")</dd>
+            </div>
+            <div>
+                <dt>🕒 Last Login</dt>
+                <dd>@(Model.LastLoginAt.HasValue ? Model.LastLoginAt.Value.ToString("dd MMM yyyy HH:mm") : "Never")</dd>
+            </div>
+        </dl>
+
+        <div class="d-flex justify-content-center flex-wrap gap-3 mt-4">
+            <a asp-controller="Home" asp-action="Index" class="btn btn-outline-primary px-4">🏠 Home</a>
+
+            @* Uses the logout form in the navbar, so the page has only one #logoutForm *@
+            <button type="button" class="btn btn-outline-danger px-4" onclick="showLogoutAnimation()">🚪 Logout</button>
+        </div>
+
     </div>
 </div>

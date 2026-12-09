@@ -126,22 +126,86 @@ function getLoadingHTML() {
  * Handle form submission with loading animation
  */
 function handleFormSubmit(event, message = 'Processing...', spinnerType = 1, subtext = 'Please wait') {
+    const form = (event && (event.currentTarget || event.target) && (event.currentTarget || event.target).closest)
+        ? (event.currentTarget || event.target).closest('form')
+        : null;
+
+    // If this form has username/password fields and they are empty: no spinner, no submit
+    if (form && !validateCredentials(form)) {
+        if (event && event.preventDefault) event.preventDefault();
+        return false;
+    }
+
     // Don't prevent default - let form submit
-    // Just show loading animation
     showLoadingAnimation(message, spinnerType, subtext);
+    return true;
+}
+
+/**
+ * Returns true if the form has no username/password fields,
+ * or if both are filled. Focuses the first empty field otherwise.
+ */
+function validateCredentials(form) {
+    const isUsable = (el) => el && !el.disabled && el.type !== 'hidden';
+
+    // Fields that must be filled: username/email, every password box,
+    // and anything marked with the HTML "required" attribute
+    const mustFill = new Set();
+
+    form.querySelectorAll(
+        'input[name="Username" i], input[name="UserName" i], input[name="Email" i], ' +
+        '#Username, #username, #UserName, #Email, #email'
+    ).forEach(el => mustFill.add(el));
+
+    const passwordInputs = Array.from(form.querySelectorAll('input[type="password"]'));
+    passwordInputs.forEach(el => mustFill.add(el));
+
+    form.querySelectorAll('[required]').forEach(el => {
+        if (el.type !== 'checkbox' && el.type !== 'radio') mustFill.add(el);
+    });
+
+    // Not a login/register-style form: nothing to validate
+    if (mustFill.size === 0) return true;
+
+    // Keep DOM order so focus goes to the first empty field
+    const ordered = Array.from(form.elements).filter(el => mustFill.has(el) && isUsable(el));
+
+    for (const el of ordered) {
+        if (!el.value || !el.value.trim()) {
+            hideLoadingAnimation();
+            el.focus();
+            return false;
+        }
+    }
+
+    // Registration: password and confirm password must match
+    if (passwordInputs.length >= 2 && passwordInputs[0].value !== passwordInputs[1].value) {
+        hideLoadingAnimation();
+        passwordInputs[1].focus();
+        return false;
+    }
+
+    return true;
 }
 
 /**
  * Handle registration form submission
  */
-document.addEventListener('DOMContentLoaded', function() {
+document.addEventListener('DOMContentLoaded', function () {
     // Handle registration form
     const registerForm = document.querySelector('form[action*="Register"]') || document.getElementById('registerForm');
     if (registerForm) {
-        registerForm.addEventListener('submit', function(e) {
+        registerForm.addEventListener('submit', function (e) {
             // Disable form submission to prevent double submit
             if (this.dataset.submitted) {
                 e.preventDefault();
+                return;
+            }
+
+            // If required fields are empty (or passwords don't match): no spinner, no submit
+            if (!validateCredentials(this)) {
+                e.preventDefault();
+                delete this.dataset.submitted; // keep the form usable for the next attempt
                 return;
             }
 
@@ -153,13 +217,21 @@ document.addEventListener('DOMContentLoaded', function() {
     // Handle login form
     const loginForm = document.querySelector('form[action*="Login"]') || document.getElementById('loginForm');
     if (loginForm) {
-        loginForm.addEventListener('submit', function(e) {
-            // Disable form submission to prevent double submit
+        loginForm.addEventListener('submit', function (e) {
+            // Prevent double submit
             if (this.dataset.submitted) {
                 e.preventDefault();
                 return;
             }
 
+            // If either field is empty: no spinner, no submit
+            if (!validateCredentials(this)) {
+                e.preventDefault();
+                delete this.dataset.submitted; // keep the form usable for the next attempt
+                return;
+            }
+
+            // Both fields filled: mark as submitted and show spinner
             this.dataset.submitted = 'true';
             showLoadingAnimation('Signing you in...', 2, 'Verifying credentials');
         });
@@ -169,7 +241,7 @@ document.addEventListener('DOMContentLoaded', function() {
 /**
  * Optional: Close loading on Escape key
  */
-document.addEventListener('keydown', function(e) {
+document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape') {
         hideLoadingAnimation();
     }
@@ -189,7 +261,7 @@ function resetLoadingTimeout() {
 }
 
 // Hook into page visibility to reset timeout
-document.addEventListener('visibilitychange', function() {
+document.addEventListener('visibilitychange', function () {
     if (!document.hidden) {
         resetLoadingTimeout();
     }

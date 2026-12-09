@@ -1,7 +1,11 @@
+using IdentityDemoAPp.Filters;
 using IdentityDemoAPp.Models;
 using IdentityDemoAPp.Services;
-using IdentityDemoAPp.Filters;
+using Microsoft.AspNetCore.Authentication;
+using Microsoft.AspNetCore.Authentication.Cookies;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using System.Security.Claims;
 
 namespace IdentityDemoAPp.Controllers
 {
@@ -69,7 +73,7 @@ namespace IdentityDemoAPp.Controllers
         }
 
         [HttpPost]
-        public IActionResult Login(LoginViewModel model, string returnUrl = null)
+        public async Task<IActionResult> LoginAsync(LoginViewModel model, string returnUrl = null)
         {
             if (!ModelState.IsValid)
             {
@@ -98,16 +102,35 @@ namespace IdentityDemoAPp.Controllers
             {
                 return Redirect(returnUrl);
             }
+            // Decide the role: only ADMSrinath is Admin, everyone else is User
+            var role = string.Equals(user.Username, "ADMSrinath", StringComparison.Ordinal)
+                ? "Admin"
+                : "User";
 
-            return RedirectToAction("Index", "Home");
+            var claims = new List<Claim>
+            {
+                new(ClaimTypes.NameIdentifier, user.Id.ToString()),
+                new(ClaimTypes.Name, user.Username),
+                new(ClaimTypes.Role, role)
+            };
+
+            var identity = new ClaimsIdentity(claims, CookieAuthenticationDefaults.AuthenticationScheme);
+            await HttpContext.SignInAsync(new ClaimsPrincipal(identity));
+
+            return role == "Admin"
+                ? RedirectToAction("Requests", "Admin")
+                : RedirectToAction("Index", "Books");
         }
 
         [HttpPost]
-        public IActionResult Logout()
+        public async Task<IActionResult> Logout()
         {
+            await HttpContext.SignOutAsync(
+                CookieAuthenticationDefaults.AuthenticationScheme);
+
             HttpContext.Session.Clear();
-            TempData["SuccessMessage"] = "You have been logged out successfully";
-            return RedirectToAction("Login");
+
+            return RedirectToAction("Login", "Account");
         }
 
         [HttpGet]
@@ -117,7 +140,8 @@ namespace IdentityDemoAPp.Controllers
             TempData["SuccessMessage"] = "You have been logged out successfully";
             return RedirectToAction("Login");
         }
-
+        [Authorize]
+        [NoCache]
         public IActionResult Profile()
         {
             var userId = HttpContext.Session.GetString("UserId");

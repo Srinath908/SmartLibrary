@@ -1,0 +1,130 @@
+@model List<IdentityDemoAPp.Models.BorrowRequest>
+@using IdentityDemoAPp.Models
+@{
+    ViewData["Title"] = "Borrow requests";
+
+    var pendingCount  = Model.Count(r => r.Status == RequestStatus.Pending);
+    var approvedCount = Model.Count(r => r.Status == RequestStatus.Approved);
+    var returnedCount = Model.Count(r => r.Status == RequestStatus.Returned);
+    var rejectedCount = Model.Count(r => r.Status == RequestStatus.Rejected);
+}
+
+<div class="page-header">
+    <div>
+        <h1>Borrow requests</h1>
+        <p>Review requests, approve or reject them, and mark books as returned.</p>
+    </div>
+</div>
+
+<div class="stat-row">
+    <div class="stat-chip"><div class="stat-num">@pendingCount</div><div class="stat-label">Pending</div></div>
+    <div class="stat-chip"><div class="stat-num">@approvedCount</div><div class="stat-label">Approved</div></div>
+    <div class="stat-chip"><div class="stat-num">@returnedCount</div><div class="stat-label">Returned</div></div>
+    <div class="stat-chip"><div class="stat-num">@rejectedCount</div><div class="stat-label">Rejected</div></div>
+</div>
+
+@if (!Model.Any())
+{
+    <div class="empty-state">
+        <div class="empty-icon">📭</div>
+        <h2>No requests yet</h2>
+        <p>When members request books, they will show up here.</p>
+    </div>
+}
+else
+{
+    <div class="filter-tabs" role="group" aria-label="Filter requests by status">
+        <button type="button" class="active" data-filter="all">All</button>
+        <button type="button" data-filter="Pending">Pending</button>
+        <button type="button" data-filter="Approved">Approved</button>
+        <button type="button" data-filter="Returned">Returned</button>
+        <button type="button" data-filter="Rejected">Rejected</button>
+    </div>
+
+    <div class="table-wrap">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle">
+                <thead>
+                    <tr>
+                        <th>User</th>
+                        <th>Book</th>
+                        <th>Requested on</th>
+                        <th>Status</th>
+                        <th class="text-center">Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @foreach (var r in Model)
+                    {
+                        <tr data-status="@r.Status">
+                            <td>
+                                <div class="fw-semibold">@r.User!.Username</div>
+                                <small class="text-muted">@r.User.Email</small>
+                            </td>
+
+                            <td class="fw-semibold">@r.Book!.Title</td>
+
+                            <td>@r.RequestedOn.ToLocalTime().ToString("dd MMM yyyy, hh:mm tt")</td>
+
+                            <td>
+                                @if (r.Status == RequestStatus.Pending)
+                                {
+                                    <span class="status-pill status-pending">Pending</span>
+                                }
+                                else if (r.Status == RequestStatus.Approved)
+                                {
+                                    <span class="status-pill status-approved">Approved</span>
+                                }
+                                else if (r.Status == RequestStatus.Rejected)
+                                {
+                                    <span class="status-pill status-rejected">Rejected</span>
+                                }
+                                else if (r.Status == RequestStatus.Returned)
+                                {
+                                    <span class="status-pill status-returned">Returned</span>
+                                }
+                            </td>
+
+                            <td>
+                                <div class="d-flex gap-2 justify-content-center">
+                                    @if (r.Status == RequestStatus.Pending)
+                                    {
+                                        <form asp-action="Approve" asp-route-id="@r.Id" method="post">
+                                            <button class="btn btn-success btn-sm">✅ Approve</button>
+                                        </form>
+
+                                        <form asp-action="Reject" asp-route-id="@r.Id" method="post"
+                                              onsubmit="return confirm('Reject this request?');">
+                                            <button class="btn btn-outline-danger btn-sm">❌ Reject</button>
+                                        </form>
+                                    }
+                                    else if (r.Status == RequestStatus.Approved)
+                                    {
+                                        <form asp-action="MarkReturned" asp-route-id="@r.Id" method="post">
+                                            <button class="btn btn-outline-secondary btn-sm">🔄 Mark Returned</button>
+                                        </form>
+                                    }
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+}
+
+@section Scripts {
+    <script>
+        document.querySelectorAll('.filter-tabs button').forEach(function (tab) {
+            tab.addEventListener('click', function () {
+                var filter = tab.getAttribute('data-filter');
+                document.querySelectorAll('.filter-tabs button').forEach(function (b) { b.classList.toggle('active', b === tab); });
+                document.querySelectorAll('tbody tr[data-status]').forEach(function (row) {
+                    row.style.display = (filter === 'all' || row.getAttribute('data-status') === filter) ? '' : 'none';
+                });
+            });
+        });
+    </script>
+}

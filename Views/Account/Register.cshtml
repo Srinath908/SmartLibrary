@@ -1,69 +1,66 @@
-﻿@model RegisterViewModel
+@model RegisterViewModel
 
 @{
     ViewData["Title"] = "Register";
 }
 
-<div class="container">
-    <div class="row justify-content-center">
-        <div class="col-md-6">
-            <div class="card shadow mt-5">
-                <div class="card-header bg-primary text-white">
-                    <h3 class="mb-0">Create Account</h3>
+<div class="auth-wrap">
+    <div class="auth-card wide">
+
+        <div class="auth-head">
+            <div class="auth-icon" aria-hidden="true">✍️</div>
+            <h1>Create your account</h1>
+            <p>Join the library to request books and track your borrowing.</p>
+        </div>
+
+        <form id="registerForm" method="post" asp-action="Register" onsubmit="showLoadingAnimation('Creating your account...', 1, 'Setting up your profile')">
+            <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+
+            <div class="row g-3 mb-3">
+                <div class="col-md-6">
+                    <label asp-for="FullName" class="form-label">Full Name</label>
+                    <input asp-for="FullName" class="form-control" placeholder="Enter your full name" autocomplete="name" autofocus />
+                    <span asp-validation-for="FullName" class="field-error"></span>
                 </div>
-                <div class="card-body">
-                    @if (TempData["SuccessMessage"] != null)
-                    {
-                        <div class="alert alert-success alert-dismissible fade show" role="alert">
-                            @TempData["SuccessMessage"]
-                            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
-                        </div>
-                    }
 
-                    <form id="registerForm" method="post" asp-action="Register" onsubmit="showLoadingAnimation('Creating your account...', 1, 'Setting up your profile')">
-                        <div class="mb-3">
-                            <label asp-for="FullName" class="form-label">Full Name</label>
-                            <input asp-for="FullName" class="form-control" placeholder="Enter your full name" />
-                            <span asp-validation-for="FullName" class="text-danger small"></span>
-                        </div>
-
-                        <div class="mb-3">
-                            <label asp-for="Username" class="form-label">Username</label>
-                            <input asp-for="Username" class="form-control" placeholder="Choose a username" />
-                            <span asp-validation-for="Username" class="text-danger small"></span>
-                        </div>
-
-                        <div class="mb-3">
-                            <label asp-for="Email" class="form-label">Email Address</label>
-                            <input asp-for="Email" class="form-control" placeholder="Enter your email" />
-                            <span asp-validation-for="Email" class="text-danger small"></span>
-                        </div>
-
-                        <div class="mb-3">
-                            <label asp-for="Password" class="form-label">Password</label>
-                            <input asp-for="Password" class="form-control" placeholder="Enter password (min 6 characters)" />
-                            <span asp-validation-for="Password" class="text-danger small"></span>
-                        </div>
-
-                        <div class="mb-3">
-                            <label asp-for="ConfirmPassword" class="form-label">Confirm Password</label>
-                            <input asp-for="ConfirmPassword" class="form-control" placeholder="Confirm your password" />
-                            <span asp-validation-for="ConfirmPassword" class="text-danger small"></span>
-                        </div>
-
-                        <div class="d-grid gap-2">
-                            <button type="submit" class="btn btn-primary btn-lg">Register</button>
-                        </div>
-
-                        <hr />
-
-                        <div class="text-center">
-                            <p>Already have an account? <a asp-action="Login" class="text-primary">Sign in here</a></p>
-                        </div>
-                    </form>
+                <div class="col-md-6">
+                    <label asp-for="Username" class="form-label">Username</label>
+                    <input asp-for="Username" class="form-control" placeholder="Choose a username" autocomplete="username" />
+                    <span asp-validation-for="Username" class="field-error"></span>
                 </div>
             </div>
-        </div>
+
+            <div class="mb-3">
+                <label asp-for="Email" class="form-label">Email Address</label>
+                <input asp-for="Email" class="form-control" placeholder="Enter your email" autocomplete="email" />
+                <span asp-validation-for="Email" class="field-error"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Password" class="form-label">Password</label>
+                <div class="input-group">
+                    <input asp-for="Password" class="form-control" placeholder="Enter password (min 6 characters)" autocomplete="new-password" />
+                    <button type="button" class="btn btn-outline-secondary" data-toggle-password="#Password" aria-label="Show or hide password">Show</button>
+                </div>
+                <span asp-validation-for="Password" class="field-error"></span>
+            </div>
+
+            <div class="mb-4">
+                <label asp-for="ConfirmPassword" class="form-label">Confirm Password</label>
+                <div class="input-group">
+                    <input asp-for="ConfirmPassword" class="form-control" placeholder="Confirm your password" autocomplete="new-password" />
+                    <button type="button" class="btn btn-outline-secondary" data-toggle-password="#ConfirmPassword" aria-label="Show or hide password">Show</button>
+                </div>
+                <span asp-validation-for="ConfirmPassword" class="field-error"></span>
+            </div>
+
+            <div class="d-grid">
+                <button type="submit" class="btn btn-primary btn-lg">Register</button>
+            </div>
+
+            <p class="auth-foot mb-0">Already have an account? <a asp-action="Login">Sign in here</a></p>
+        </form>
+
     </div>
 </div>
 
@@ -71,4 +68,16 @@
     @{
         await Html.RenderPartialAsync("_ValidationScriptsPartial");
     }
+    <script>
+        document.querySelectorAll('[data-toggle-password]').forEach(function (btn) {
+            var input = document.querySelector(btn.getAttribute('data-toggle-password'));
+            if (!input) return;
+            input.type = 'password';
+            btn.addEventListener('click', function () {
+                var show = input.type === 'password';
+                input.type = show ? 'text' : 'password';
+                btn.textContent = show ? 'Hide' : 'Show';
+            });
+        });
+    </script>
 }

@@ -10,10 +10,10 @@
     height: 100%;
     background: rgba(0, 0, 0, 0.7);
     z-index: 9999;
-    animation: fadeInOverlay 0.3s ease-in-out;
+    animation: lo-fadeInOverlay 0.3s ease-in-out;
 }
 
-@keyframes fadeInOverlay {
+@keyframes lo-fadeInOverlay {
     from {
         opacity: 0;
     }
@@ -28,17 +28,17 @@
     top: 50%;
     left: 50%;
     transform: translate(-50%, -50%);
-    background: white;
+    background: var(--lib-surface, #fffdf8);
     padding: 40px;
     border-radius: 15px;
     text-align: center;
     z-index: 10000;
     min-width: 300px;
     box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
-    animation: slideInModal 0.5s ease-out;
+    animation: lo-slideInModal 0.5s ease-out;
 }
 
-@keyframes slideInModal {
+@keyframes lo-slideInModal {
     from {
         opacity: 0;
         transform: translate(-50%, -60%);
@@ -54,10 +54,10 @@
     width: 60px;
     height: 60px;
     margin: 0 auto 20px;
-    animation: spin 1s linear infinite;
+    animation: lo-spin 1s linear infinite;
 }
 
-@keyframes spin {
+@keyframes lo-spin {
     from {
         transform: rotate(0deg);
     }
@@ -71,7 +71,7 @@
     width: 60px;
     height: 60px;
     margin: 0 auto 20px;
-    animation: checkBounce 0.6s ease-out;
+    animation: lo-checkBounce 0.6s ease-out;
 }
 
 .logout-checkmark svg {
@@ -82,22 +82,22 @@
 .logout-checkmark circle {
     stroke-dasharray: 166;
     stroke-dashoffset: 166;
-    animation: strokeAnimation 0.6s cubic-bezier(0.65, 0, 0.45, 1) forwards;
+    animation: lo-strokeAnimation 0.6s cubic-bezier(0.65, 0, 0.45, 1) forwards;
 }
 
 .logout-checkmark polyline {
     stroke-dasharray: 48;
     stroke-dashoffset: 48;
-    animation: strokeAnimation 0.6s cubic-bezier(0.65, 0, 0.45, 1) 0.4s forwards;
+    animation: lo-strokeAnimation 0.6s cubic-bezier(0.65, 0, 0.45, 1) 0.4s forwards;
 }
 
-@keyframes strokeAnimation {
+@keyframes lo-strokeAnimation {
     100% {
         stroke-dashoffset: 0;
     }
 }
 
-@keyframes checkBounce {
+@keyframes lo-checkBounce {
     0% {
         transform: scale(0);
         opacity: 0;
@@ -113,10 +113,10 @@
 
 /* Text Animation */
 .logout-text {
-    animation: fadeInText 0.4s ease-out 0.3s both;
+    animation: lo-fadeInText 0.4s ease-out 0.3s both;
 }
 
-@keyframes fadeInText {
+@keyframes lo-fadeInText {
     from {
         opacity: 0;
         transform: translateY(10px);
@@ -129,10 +129,10 @@
 
 /* Pulsing animation */
 .pulse-animation {
-    animation: pulse 1.5s infinite;
+    animation: lo-pulse 1.5s infinite;
 }
 
-@keyframes pulse {
+@keyframes lo-pulse {
     0%, 100% {
         opacity: 1;
     }
@@ -143,10 +143,10 @@
 
 /* Slide out animation */
 .slide-out-animation {
-    animation: slideOut 0.5s ease-in-out forwards;
+    animation: lo-slideOut 0.5s ease-in-out forwards;
 }
 
-@keyframes slideOut {
+@keyframes lo-slideOut {
     from {
         opacity: 1;
         transform: translateX(0);
@@ -159,10 +159,10 @@
 
 /* Fade out animation */
 .fade-out-animation {
-    animation: fadeOut 0.6s ease-out forwards;
+    animation: lo-fadeOut 0.6s ease-out forwards;
 }
 
-@keyframes fadeOut {
+@keyframes lo-fadeOut {
     from {
         opacity: 1;
     }
@@ -171,24 +171,24 @@
     }
 }
 
-/* Loading spinner */
-.spinner {
+/* Loading spinner (scoped to the logout dialog) */
+.logout-modal .spinner {
     width: 50px;
     height: 50px;
-    border: 4px solid #f3f3f3;
-    border-top: 4px solid #007bff;
+    border: 4px solid var(--lib-border, #e3d9c4);
+    border-top: 4px solid var(--lib-primary, #1f3a5f);
     border-radius: 50%;
-    animation: spin 1s linear infinite;
+    animation: lo-spin 1s linear infinite;
 }
 
 /* Success message */
 .logout-success {
-    color: #28a745;
+    color: #1d6b46;
     font-weight: 500;
-    animation: slideInText 0.5s ease-out;
+    animation: lo-slideInText 0.5s ease-out;
 }
 
-@keyframes slideInText {
+@keyframes lo-slideInText {
     from {
         opacity: 0;
         transform: translateY(-10px);
@@ -225,16 +225,16 @@
     position: fixed;
     bottom: 20px;
     right: 20px;
-    background: #28a745;
+    background: #1d6b46;
     color: white;
     padding: 15px 20px;
     border-radius: 8px;
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-    animation: slideInToast 0.4s ease-out;
+    animation: lo-slideInToast 0.4s ease-out;
     z-index: 10001;
 }
 
-@keyframes slideInToast {
+@keyframes lo-slideInToast {
     from {
         opacity: 0;
         transform: translateX(400px);
@@ -245,7 +245,7 @@
     }
 }
 
-@keyframes slideOutToast {
+@keyframes lo-slideOutToast {
     from {
         opacity: 1;
         transform: translateX(0);
@@ -257,7 +257,7 @@
 }
 
 .logout-toast.hide {
-    animation: slideOutToast 0.4s ease-out forwards;
+    animation: lo-slideOutToast 0.4s ease-out forwards;
 }
 
 /* Responsive */

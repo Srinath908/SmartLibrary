@@ -1,0 +1,112 @@
+@model List<IdentityDemoAPp.Models.Book>
+@{
+    ViewData["Title"] = "Books";
+    var pending = (List<int>)ViewBag.Pending;
+    var approved = (List<int>)ViewBag.Approved;
+    var search = Context.Request.Query["search"].ToString();
+}
+
+<div class="page-header">
+    <div>
+        <h1>Library books</h1>
+        <p>
+            @if (string.IsNullOrEmpty(search))
+            {
+                <text>@Model.Count @(Model.Count == 1 ? "book" : "books") in the catalogue</text>
+            }
+            else
+            {
+                <text>@Model.Count @(Model.Count == 1 ? "result" : "results") for “@search”</text>
+            }
+        </p>
+    </div>
+
+    <form method="get" class="flex-grow-1" style="max-width: 460px;">
+        <div class="input-group">
+            <input name="search"
+                   value="@search"
+                   class="form-control"
+                   placeholder="🔍 Search by title or author"
+                   aria-label="Search by title or author" />
+            <button class="btn btn-primary px-4">Search</button>
+            @if (!string.IsNullOrEmpty(search))
+            {
+                <a asp-action="Index" class="btn btn-outline-secondary">Clear</a>
+            }
+        </div>
+    </form>
+</div>
+
+@if (!Model.Any())
+{
+    <div class="empty-state">
+        <div class="empty-icon">🔎</div>
+        <h2>No books found</h2>
+        <p>Try a different title or author, or clear the search to see everything.</p>
+        @if (!string.IsNullOrEmpty(search))
+        {
+            <a asp-action="Index" class="btn btn-primary">Show all books</a>
+        }
+    </div>
+}
+else
+{
+    <div class="book-grid">
+        @foreach (var b in Model)
+        {
+            var category = string.IsNullOrWhiteSpace(b.Category) ? "General" : b.Category;
+            var hue = category.Sum(c => (int)c) % 360;   // same category => same cover colour
+            var pct = b.TotalCopies > 0 ? (int)(b.AvailableCopies * 100.0 / b.TotalCopies) : 0;
+            var stockClass = b.AvailableCopies < 1 ? "out" : (pct <= 30 ? "low" : "");
+
+            <article class="book-card">
+                <div class="book-cover" style="--hue:@hue">
+                    <span class="book-cat">@category</span>
+                    <h2 class="book-title">@b.Title</h2>
+                    <span class="book-author">@b.Author</span>
+                </div>
+
+                <div class="book-body">
+                    <div>
+                        <div class="stock-line">
+                            @if (b.AvailableCopies > 0)
+                            {
+                                <span>@b.AvailableCopies of @b.TotalCopies available</span>
+                            }
+                            else
+                            {
+                                <span>Out of stock</span>
+                            }
+                        </div>
+                        <div class="stock-bar @stockClass"><span style="width:@(pct)%"></span></div>
+                    </div>
+
+                    <div class="book-action">
+                        @if (User.IsInRole("User"))
+                        {
+                            if (approved.Contains(b.Id))
+                            {
+                                <span class="status-pill status-approved">Approved</span>
+                            }
+                            else if (pending.Contains(b.Id))
+                            {
+                                <span class="status-pill status-pending">Requested</span>
+                            }
+                            else if (b.AvailableCopies < 1)
+                            {
+                                <span class="status-pill status-returned">Unavailable</span>
+                            }
+                            else
+                            {
+                                <form asp-action="RequestBook" method="post">
+                                    <input type="hidden" name="bookId" value="@b.Id" />
+                                    <button class="btn btn-primary btn-sm w-100">Request Book</button>
+                                </form>
+                            }
+                        }
+                    </div>
+                </div>
+            </article>
+        }
+    </div>
+}

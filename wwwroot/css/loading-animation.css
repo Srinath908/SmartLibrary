@@ -5,21 +5,21 @@
     left: 0;
     width: 100%;
     height: 100%;
-    background: rgba(0, 0, 0, 0.5);
+    background: rgba(22, 43, 71, 0.55);
     display: none;
     justify-content: center;
     align-items: center;
     z-index: 9999;
     backdrop-filter: blur(2px);
-    animation: fadeInOverlay 0.3s ease-in-out;
+    animation: ll-fadeInOverlay 0.3s ease-in-out;
 }
 
 .loading-overlay.show {
     display: flex;
-    animation: fadeInOverlay 0.3s ease-in-out;
+    animation: ll-fadeInOverlay 0.3s ease-in-out;
 }
 
-@keyframes fadeInOverlay {
+@keyframes ll-fadeInOverlay {
     from {
         opacity: 0;
         backdrop-filter: blur(0px);
@@ -32,15 +32,15 @@
 
 /* Loading Container */
 .loading-container {
-    background: white;
+    background: var(--lib-surface, #fffdf8);
     padding: 40px;
     border-radius: 15px;
     box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
     text-align: center;
-    animation: slideInUp 0.4s ease-out;
+    animation: ll-slideInUp 0.4s ease-out;
 }
 
-@keyframes slideInUp {
+@keyframes ll-slideInUp {
     from {
         opacity: 0;
         transform: translateY(30px);
@@ -65,10 +65,10 @@
 
 /* Spinner 1: Rotating Circle (Default) */
 .spinner.spinner-1 {
-    border: 4px solid #f3f3f3;
-    border-top: 4px solid #007bff;
+    border: 4px solid var(--lib-border, #e3d9c4);
+    border-top: 4px solid var(--lib-primary, #1f3a5f);
     border-radius: 50%;
-    animation: spin 1s linear infinite;
+    animation: ll-spin 1s linear infinite;
 }
 
 /* Spinner 2: Pulsing Dots */
@@ -83,8 +83,8 @@
     width: 10px;
     height: 10px;
     border-radius: 50%;
-    background: #007bff;
-    animation: pulse 1.4s infinite;
+    background: var(--lib-primary, #1f3a5f);
+    animation: ll-pulse 1.4s infinite;
 }
 
 .spinner.spinner-2 .dot:nth-child(2) {
@@ -106,9 +106,9 @@
 .spinner.spinner-3 .bar {
     width: 6px;
     height: 20px;
-    background: linear-gradient(to top, #007bff, #80b8ff);
+    background: linear-gradient(to top, var(--lib-primary, #1f3a5f), var(--lib-accent, #b8892b));
     border-radius: 3px;
-    animation: wave 1.2s ease-in-out infinite;
+    animation: ll-wave 1.2s ease-in-out infinite;
 }
 
 .spinner.spinner-3 .bar:nth-child(1) {
@@ -148,19 +148,19 @@
 }
 
 .spinner.spinner-4::before {
-    border-top-color: #007bff;
-    border-right-color: #007bff;
-    animation: spin 1s linear infinite;
+    border-top-color: var(--lib-primary, #1f3a5f);
+    border-right-color: var(--lib-primary, #1f3a5f);
+    animation: ll-spin 1s linear infinite;
 }
 
 .spinner.spinner-4::after {
-    border-bottom-color: #0056b3;
-    border-left-color: #0056b3;
-    animation: spin 2s linear infinite reverse;
+    border-bottom-color: var(--lib-accent, #b8892b);
+    border-left-color: var(--lib-accent, #b8892b);
+    animation: ll-spin 2s linear infinite reverse;
 }
 
 /* Animations */
-@keyframes spin {
+@keyframes ll-spin {
     0% {
         transform: rotate(0deg);
     }
@@ -169,7 +169,7 @@
     }
 }
 
-@keyframes pulse {
+@keyframes ll-pulse {
     0%, 100% {
         opacity: 0.3;
         transform: scale(0.8);
@@ -180,7 +180,7 @@
     }
 }
 
-@keyframes wave {
+@keyframes ll-wave {
     0%, 100% {
         transform: scaleY(0.5);
         opacity: 0.5;
@@ -194,13 +194,13 @@
 /* Loading Text */
 .loading-text {
     font-size: 18px;
-    color: #333;
+    color: var(--lib-text, #2d2a26);
     font-weight: 500;
     margin-top: 15px;
-    animation: fadeInOut 2s ease-in-out infinite;
+    animation: ll-fadeInOut 2s ease-in-out infinite;
 }
 
-@keyframes fadeInOut {
+@keyframes ll-fadeInOut {
     0%, 100% {
         opacity: 1;
     }
@@ -212,10 +212,10 @@
 /* Loading Text Animation (Dots) */
 .loading-text.dots::after {
     content: '';
-    animation: dots 1.5s steps(4, end) infinite;
+    animation: ll-dots 1.5s steps(4, end) infinite;
 }
 
-@keyframes dots {
+@keyframes ll-dots {
     0%, 20% {
         content: '';
     }
@@ -233,7 +233,7 @@
 /* Sub-text */
 .loading-subtext {
     font-size: 14px;
-    color: #666;
+    color: var(--lib-muted, #6f6a60);
     margin-top: 10px;
     font-weight: 400;
 }
@@ -282,11 +282,11 @@
     width: 50px;
     height: 50px;
     border-radius: 50%;
-    background: #28a745;
+    background: #1d6b46;
     display: flex;
     justify-content: center;
     align-items: center;
-    animation: scaleIn 0.5s ease-out;
+    animation: ll-scaleIn 0.5s ease-out;
 }
 
 .checkmark-circle svg {
@@ -302,10 +302,10 @@
 .checkmark-circle svg polyline {
     stroke-dasharray: 50;
     stroke-dashoffset: 50;
-    animation: drawCheckmark 0.5s ease-out forwards;
+    animation: ll-drawCheckmark 0.5s ease-out forwards;
 }
 
-@keyframes scaleIn {
+@keyframes ll-scaleIn {
     from {
         transform: scale(0.5);
         opacity: 0;
@@ -316,7 +316,7 @@
     }
 }
 
-@keyframes drawCheckmark {
+@keyframes ll-drawCheckmark {
     to {
         stroke-dashoffset: 0;
     }

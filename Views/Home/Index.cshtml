@@ -1,8 +1,149 @@
-﻿@{
-    ViewData["Title"] = "Home Page";
+@{
+    ViewData["Title"] = "Smart Library";
+    ViewData["FullWidth"] = true;   // render edge-to-edge sections (see _Layout)
+
+    var isLoggedIn = User.Identity?.IsAuthenticated ?? false;
+    var isAdmin = User.IsInRole("Admin");
+
+    // Decorative bookshelf: height (px), width (px), colour hue
+    var spines = new[]
+    {
+        (h: 190, w: 34, hue: 215), (h: 230, w: 42, hue: 8),   (h: 170, w: 30, hue: 150),
+        (h: 210, w: 38, hue: 38),  (h: 245, w: 46, hue: 265), (h: 185, w: 32, hue: 195),
+        (h: 220, w: 40, hue: 350), (h: 200, w: 36, hue: 95)
+    };
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
-</div>
+<!-- Hero -->
+<section class="hero">
+    <div class="container">
+        <div class="row align-items-center g-5">
+            <div class="col-lg-6">
+                <h1 class="fw-bold">Smart Library Management System</h1>
+                <p class="lead mt-3">
+                    Explore thousands of books, manage memberships,
+                    track borrowing records, and discover knowledge
+                    in a modern digital library.
+                </p>
+
+                <div class="d-flex flex-wrap gap-2 mt-4">
+                    @if (!isLoggedIn)
+                    {
+                        <a asp-controller="Account" asp-action="Login" class="btn btn-accent btn-lg">Sign In</a>
+                        <a asp-controller="Account" asp-action="Register" class="btn btn-outline-light btn-lg">Create Account</a>
+                    }
+                    else
+                    {
+                        <a asp-controller="Books" asp-action="Index" class="btn btn-accent btn-lg">Browse Books</a>
+                        if (!isAdmin)
+                        {
+                            <a asp-controller="Books" asp-action="MyRequests" class="btn btn-outline-light btn-lg">My Requests</a>
+                        }
+                    }
+                    <a href="#about" class="btn btn-link text-white btn-lg">Learn More</a>
+                </div>
+            </div>
+
+            <div class="col-lg-6">
+                <div class="shelf" aria-hidden="true">
+                    @for (var i = 0; i < spines.Length; i++)
+                    {
+                        var s = spines[i];
+                        <span class="spine @(i == spines.Length - 1 ? "lean" : "")"
+                              style="height:@(s.h)px;width:@(s.w)px;--hue:@(s.hue)"></span>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Services -->
+<section class="home-section">
+    <div class="container">
+        <h2 class="text-center mb-5">Our Services</h2>
+
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="card service-card">
+                    <div class="service-icon">📖</div>
+                    <h3>Large Collection</h3>
+                    <p>Access books across Science, Technology, Literature and more.</p>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card service-card">
+                    <div class="service-icon">👨‍🎓</div>
+                    <h3>Student Friendly</h3>
+                    <p>Comfortable study environment with digital resources and e-books.</p>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card service-card">
+                    <div class="service-icon">💻</div>
+                    <h3>Online Management</h3>
+                    <p>Manage books, members, and issue records efficiently.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- About + How it works -->
+<section id="about" class="home-section alt">
+    <div class="container">
+        <div class="row align-items-center g-5">
+
+            <div class="col-lg-6">
+                <h2>About Our Library</h2>
+                <p class="mt-3">
+                    Smart Library is dedicated to providing quality learning resources to students,
+                    researchers, and book lovers. Our mission is to make knowledge accessible and
+                    foster lifelong learning.
+                </p>
+                <p>
+                    With thousands of books and digital resources, we help our members achieve
+                    academic and personal growth goals.
+                </p>
+            </div>
+
+            <div class="col-lg-6">
+                <div class="card p-4">
+                    <h3 class="h5 mb-3">How borrowing works</h3>
+                    <ol class="steps mb-0">
+                        <li><strong>Browse</strong><span>Search the catalogue by title or author.</span></li>
+                        <li><strong>Request</strong><span>Send a request for any book that is in stock.</span></li>
+                        <li><strong>Approval</strong><span>A librarian reviews and approves your request.</span></li>
+                        <li><strong>Return</strong><span>Return the book by its due date.</span></li>
+                    </ol>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- Contact -->
+<section class="contact-band">
+    <div class="container text-center">
+        <h2>Contact Us</h2>
+        <p class="mt-2">We'd love to hear from you.</p>
+
+        <div class="row mt-4 g-4">
+            <div class="col-md-4">
+                <h3>📍 Address</h3>
+                <p>Hyderabad, Telangana</p>
+            </div>
+            <div class="col-md-4">
+                <h3>📞 Phone</h3>
+                <p>+91 99999 99999</p>
+            </div>
+            <div class="col-md-4">
+                <h3>✉ Email</h3>
+                <p>Smartlibrary@gmail.com</p>
+            </div>
+        </div>
+    </div>
+</section>

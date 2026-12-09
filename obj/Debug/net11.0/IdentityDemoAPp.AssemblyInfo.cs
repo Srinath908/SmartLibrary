@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("IdentityDemoAPp")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+168fa2aa39e888a641194258cbca23d0011c6957")]
 [assembly: System.Reflection.AssemblyProductAttribute("IdentityDemoAPp")]
 [assembly: System.Reflection.AssemblyTitleAttribute("IdentityDemoAPp")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

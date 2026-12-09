@@ -1,66 +1,48 @@
-﻿@model LoginViewModel
+@model LoginViewModel
 
 @{
     ViewData["Title"] = "Login";
 }
 
-<div class="container">
-    <div class="row justify-content-center">
-        <div class="col-md-5">
-            <div class="card shadow mt-5">
-                <div class="card-header bg-success text-white">
-                    <h3 class="mb-0">Sign In</h3>
-                </div>
-                <div class="card-body">
-                    @if (TempData["SuccessMessage"] != null)
-                    {
-                        <div class="alert alert-success alert-dismissible fade show" role="alert">
-                            @TempData["SuccessMessage"]
-                            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
-                        </div>
-                    }
+<div class="auth-wrap">
+    <div class="auth-card">
 
-                    <form id="loginForm" method="post" asp-action="Login" onsubmit="showLoadingAnimation('Signing you in...', 2, 'Verifying credentials')">
-                        <div asp-validation-summary="ModelOnly" class="text-danger alert alert-danger" role="alert"></div>
-
-                        <div class="mb-3">
-                            <label asp-for="LoginIdentifier" class="form-label">Username or Email</label>
-                            <input asp-for="LoginIdentifier" class="form-control" placeholder="Enter your username or email" />
-                            <span asp-validation-for="LoginIdentifier" class="text-danger small"></span>
-                        </div>
-
-                        <div class="mb-3">
-                            <label asp-for="Password" class="form-label">Password</label>
-                            <input asp-for="Password" class="form-control" placeholder="Enter your password" />
-                            <span asp-validation-for="Password" class="text-danger small"></span>
-                        </div>
-
-                        <div class="mb-3 form-check">
-                            <input asp-for="RememberMe" class="form-check-input" />
-                            <label asp-for="RememberMe" class="form-check-label">Remember me</label>
-                        </div>
-
-                        <div class="d-grid gap-2">
-                            <button type="submit" class="btn btn-success btn-lg">Sign In</button>
-                        </div>
-
-                        <hr />
-
-                        <div class="text-center">
-                            <p>Don't have an account? <a asp-action="Register" class="text-success">Create one here</a></p>
-                        </div>
-                    </form>
-
-                    <div class="mt-3 p-3 bg-light rounded">
-                        <small class="text-muted">
-                            <strong>Demo Credentials:</strong><br />
-                            Username: <code>admin</code> or Email: <code>admin@example.com</code><br />
-                            Password: <code>Admin@123</code>
-                        </small>
-                    </div>
-                </div>
-            </div>
+        <div class="auth-head">
+            <div class="auth-icon" aria-hidden="true">📚</div>
+            <h1>Welcome back</h1>
+            <p>Sign in to browse books and track your requests.</p>
         </div>
+
+        <form id="loginForm" method="post" asp-action="Login" onsubmit="showLoadingAnimation('Signing you in...', 2, 'Verifying credentials')">
+            <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+
+            <div class="mb-3">
+                <label asp-for="LoginIdentifier" class="form-label">Username or Email</label>
+                <input asp-for="LoginIdentifier" class="form-control" placeholder="Enter your username or email" autocomplete="username" autofocus />
+                <span asp-validation-for="LoginIdentifier" class="field-error"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Password" class="form-label">Password</label>
+                <div class="input-group">
+                    <input asp-for="Password" class="form-control" placeholder="Enter your password" autocomplete="current-password" />
+                    <button type="button" class="btn btn-outline-secondary" data-toggle-password="#Password" aria-label="Show or hide password">Show</button>
+                </div>
+                <span asp-validation-for="Password" class="field-error"></span>
+            </div>
+
+            <div class="mb-4 form-check">
+                <input asp-for="RememberMe" class="form-check-input" />
+                <label asp-for="RememberMe" class="form-check-label">Remember me</label>
+            </div>
+
+            <div class="d-grid">
+                <button type="submit" class="btn btn-primary btn-lg">Sign In</button>
+            </div>
+
+            <p class="auth-foot mb-0">New here? <a asp-action="Register">Create an account</a></p>
+        </form>
+
     </div>
 </div>
 
@@ -68,4 +50,16 @@
     @{
         await Html.RenderPartialAsync("_ValidationScriptsPartial");
     }
+    <script>
+        document.querySelectorAll('[data-toggle-password]').forEach(function (btn) {
+            var input = document.querySelector(btn.getAttribute('data-toggle-password'));
+            if (!input) return;
+            input.type = 'password';
+            btn.addEventListener('click', function () {
+                var show = input.type === 'password';
+                input.type = show ? 'text' : 'password';
+                btn.textContent = show ? 'Hide' : 'Show';
+            });
+        });
+    </script>
 }

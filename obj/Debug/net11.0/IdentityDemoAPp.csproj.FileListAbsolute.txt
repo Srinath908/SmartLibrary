@@ -30,8 +30,6 @@ C:\IdentityDemoAPp\IdentityDemoAPp\obj\Debug\net11.0\scopedcss\Views\Shared\_Lay
 C:\IdentityDemoAPp\IdentityDemoAPp\obj\Debug\net11.0\scopedcss\bundle\IdentityDemoAPp.styles.css
 C:\IdentityDemoAPp\IdentityDemoAPp\obj\Debug\net11.0\scopedcss\projectbundle\IdentityDemoAPp.bundle.scp.css
 C:\IdentityDemoAPp\IdentityDemoAPp\obj\Debug\net11.0\compressed\tntq8zwn6t-{0}-tchfgznwy8-tchfgznwy8.gz
-C:\IdentityDemoAPp\IdentityDemoAPp\obj\Debug\net11.0\compressed\oi60018vf1-{0}-3varo0edi7-3varo0edi7.gz
-C:\IdentityDemoAPp\IdentityDemoAPp\obj\Debug\net11.0\compressed\zgqryvs4jr-{0}-gmtxue3pxl-gmtxue3pxl.gz
 C:\IdentityDemoAPp\IdentityDemoAPp\obj\Debug\net11.0\compressed\jiw5m37vpo-{0}-61n19gt1b8-61n19gt1b8.gz
 C:\IdentityDemoAPp\IdentityDemoAPp\obj\Debug\net11.0\compressed\ybgt7snhal-{0}-xtxxf3hu2r-xtxxf3hu2r.gz
 C:\IdentityDemoAPp\IdentityDemoAPp\obj\Debug\net11.0\compressed\uu8b1p8uyt-{0}-m63nr5e1wm-m63nr5e1wm.gz
@@ -95,8 +93,6 @@ C:\IdentityDemoAPp\IdentityDemoAPp\obj\Debug\net11.0\compressed\0she8dmo88-{0}-8
 C:\IdentityDemoAPp\IdentityDemoAPp\obj\Debug\net11.0\compressed\uewxuzffso-{0}-mlv21k5csn-mlv21k5csn.gz
 C:\IdentityDemoAPp\IdentityDemoAPp\obj\Debug\net11.0\compressed\lkvcj0xedl-{0}-v1vy2to33n-v1vy2to33n.gz
 C:\IdentityDemoAPp\IdentityDemoAPp\obj\Debug\net11.0\compressed\yerhqskny1-{0}-ysew0n4kjn-ysew0n4kjn.gz
-C:\IdentityDemoAPp\IdentityDemoAPp\obj\Debug\net11.0\compressed\bzajvbnp8c-{0}-crc1xhd9bw-crc1xhd9bw.gz
-C:\IdentityDemoAPp\IdentityDemoAPp\obj\Debug\net11.0\compressed\ln1p6fao2i-{0}-crc1xhd9bw-crc1xhd9bw.gz
 C:\IdentityDemoAPp\IdentityDemoAPp\obj\Debug\net11.0\staticwebassets.build.json
 C:\IdentityDemoAPp\IdentityDemoAPp\obj\Debug\net11.0\staticwebassets.build.json.cache
 C:\IdentityDemoAPp\IdentityDemoAPp\obj\Debug\net11.0\staticwebassets.development.json
@@ -287,7 +283,12 @@ C:\IdentityDemoAPp\IdentityDemoAPp\bin\Debug\net11.0\Microsoft.EntityFrameworkCo
 C:\IdentityDemoAPp\IdentityDemoAPp\bin\Debug\net11.0\Microsoft.EntityFrameworkCore.Relational.dll
 C:\IdentityDemoAPp\IdentityDemoAPp\bin\Debug\net11.0\MySqlConnector.dll
 C:\IdentityDemoAPp\IdentityDemoAPp\bin\Debug\net11.0\Pomelo.EntityFrameworkCore.MySql.dll
-C:\IdentityDemoAPp\IdentityDemoAPp\obj\Debug\net11.0\compressed\pigsg6bhy5-{0}-zfjveukmtu-zfjveukmtu.gz
 C:\IdentityDemoAPp\IdentityDemoAPp\obj\Debug\net11.0\compressed\tt8szwun9v-{0}-c8q4wrtnae-c8q4wrtnae.gz
-C:\IdentityDemoAPp\IdentityDemoAPp\obj\Debug\net11.0\compressed\0ee9s5wmts-{0}-nk2zpy5l85-nk2zpy5l85.gz
-C:\IdentityDemoAPp\IdentityDemoAPp\obj\Debug\net11.0\compressed\4bzfovi2pc-{0}-hou79py3n5-hou79py3n5.gz
+C:\IdentityDemoAPp\IdentityDemoAPp\obj\Debug\net11.0\IdentityDemoAPp.sourcelink.json
+C:\IdentityDemoAPp\IdentityDemoAPp\obj\Debug\net11.0\compressed\4bzfovi2pc-{0}-smxd86g8ot-smxd86g8ot.gz
+C:\IdentityDemoAPp\IdentityDemoAPp\obj\Debug\net11.0\compressed\oi60018vf1-{0}-2o3x0c4ego-2o3x0c4ego.gz
+C:\IdentityDemoAPp\IdentityDemoAPp\obj\Debug\net11.0\compressed\0ee9s5wmts-{0}-okw5pfty4v-okw5pfty4v.gz
+C:\IdentityDemoAPp\IdentityDemoAPp\obj\Debug\net11.0\compressed\pigsg6bhy5-{0}-wfsmgj7uva-wfsmgj7uva.gz
+C:\IdentityDemoAPp\IdentityDemoAPp\obj\Debug\net11.0\compressed\zgqryvs4jr-{0}-d2j3aif9zw-d2j3aif9zw.gz
+C:\IdentityDemoAPp\IdentityDemoAPp\obj\Debug\net11.0\compressed\bzajvbnp8c-{0}-mefn26mh6f-mefn26mh6f.gz
+C:\IdentityDemoAPp\IdentityDemoAPp\obj\Debug\net11.0\compressed\ln1p6fao2i-{0}-mefn26mh6f-mefn26mh6f.gz

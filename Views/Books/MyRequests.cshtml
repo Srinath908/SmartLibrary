@@ -1,0 +1,86 @@
+@model List<IdentityDemoAPp.Models.BorrowRequest>
+@{
+    ViewData["Title"] = "My requests";
+}
+
+<div class="page-header">
+    <div>
+        <h1>My requests</h1>
+        <p>Track the books you've requested and when they're due back.</p>
+    </div>
+    <a asp-action="Index" class="btn btn-primary">📚 Browse books</a>
+</div>
+
+@if (!Model.Any())
+{
+    <div class="empty-state">
+        <div class="empty-icon">📭</div>
+        <h2>No requests yet</h2>
+        <p>You haven't requested any books yet. Find something to read and send your first request.</p>
+        <a asp-action="Index" class="btn btn-primary">Browse books</a>
+    </div>
+}
+else
+{
+    <div class="table-wrap">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle">
+                <thead>
+                    <tr>
+                        <th>Book</th>
+                        <th>Requested</th>
+                        <th>Status</th>
+                        <th>Due date</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var r in Model)
+                    {
+                        var due = r.DueDate?.ToLocalTime();
+                        var isApproved = r.Status == RequestStatus.Approved;
+                        var overdue = isApproved && due.HasValue && due.Value < DateTime.Now;
+                        var daysLeft = due.HasValue ? (due.Value.Date - DateTime.Now.Date).Days : 0;
+
+                        <tr>
+                            <td class="fw-semibold">@r.Book!.Title</td>
+                            <td>@r.RequestedOn.ToLocalTime().ToString("dd MMM yyyy")</td>
+                            <td>
+                                @if (overdue)
+                                {
+                                    <span class="status-pill status-overdue">Overdue</span>
+                                }
+                                else
+                                {
+                                    var cls = r.Status == RequestStatus.Pending ? "status-pending"
+                                            : r.Status == RequestStatus.Approved ? "status-approved"
+                                            : r.Status == RequestStatus.Rejected ? "status-rejected"
+                                            : "status-returned";
+                                    <span class="status-pill @cls">@r.Status</span>
+                                }
+                            </td>
+                            <td>
+                                @if (due.HasValue)
+                                {
+                                    <div>@due.Value.ToString("dd MMM yyyy")</div>
+                                    if (isApproved)
+                                    {
+                                        <small class="@(overdue ? "text-danger" : "text-muted")">
+                                            @(overdue ? "Please return as soon as possible"
+                                                      : daysLeft == 0 ? "Due today"
+                                                      : daysLeft == 1 ? "1 day left"
+                                                      : daysLeft + " days left")
+                                        </small>
+                                    }
+                                }
+                                else
+                                {
+                                    <span class="text-muted">-</span>
+                                }
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+}

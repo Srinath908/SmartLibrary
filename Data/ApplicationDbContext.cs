@@ -9,6 +9,9 @@ namespace IdentityDemoAPp.Data
         {
         }
 
+        public DbSet<Book> Books => Set<Book>();
+
+        public DbSet<BorrowRequest> BorrowRequests => Set<BorrowRequest>();
         public DbSet<User> Users { get; set; }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)

@@ -1,3 +1,4 @@
+wwwroot\css.zip
 wwwroot\css\loading-animation.css
 wwwroot\css\logout-animation.css
 wwwroot\css\site.css
@@ -65,8 +66,9 @@ wwwroot\lib\jquery\dist\jquery.slim.js
 wwwroot\lib\jquery\dist\jquery.slim.min.js
 wwwroot\lib\jquery\dist\jquery.slim.min.map
 wwwroot\lib\jquery\LICENSE.txt
-C:\IdentityDemoAPp\IdentityDemoAPp\wwwroot\css\site.css
 C:\IdentityDemoAPp\IdentityDemoAPp\wwwroot\favicon.ico
+C:\IdentityDemoAPp\IdentityDemoAPp\wwwroot\js\loading-animation.js
+C:\IdentityDemoAPp\IdentityDemoAPp\wwwroot\js\logout-animation.js
 C:\IdentityDemoAPp\IdentityDemoAPp\wwwroot\js\site.js
 C:\IdentityDemoAPp\IdentityDemoAPp\wwwroot\lib\bootstrap\dist\css\bootstrap-grid.css
 C:\IdentityDemoAPp\IdentityDemoAPp\wwwroot\lib\bootstrap\dist\css\bootstrap-grid.css.map
@@ -127,7 +129,6 @@ C:\IdentityDemoAPp\IdentityDemoAPp\wwwroot\lib\jquery\dist\jquery.slim.js
 C:\IdentityDemoAPp\IdentityDemoAPp\wwwroot\lib\jquery\dist\jquery.slim.min.js
 C:\IdentityDemoAPp\IdentityDemoAPp\wwwroot\lib\jquery\dist\jquery.slim.min.map
 C:\IdentityDemoAPp\IdentityDemoAPp\wwwroot\lib\jquery\LICENSE.txt
-C:\IdentityDemoAPp\IdentityDemoAPp\wwwroot\css\logout-animation.css
-C:\IdentityDemoAPp\IdentityDemoAPp\wwwroot\js\logout-animation.js
 C:\IdentityDemoAPp\IdentityDemoAPp\wwwroot\css\loading-animation.css
-C:\IdentityDemoAPp\IdentityDemoAPp\wwwroot\js\loading-animation.js
+C:\IdentityDemoAPp\IdentityDemoAPp\wwwroot\css\logout-animation.css
+C:\IdentityDemoAPp\IdentityDemoAPp\wwwroot\css\site.css
